@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+/* Dark only: the green-on-black code look is the brand. All text tokens pass 4.5:1 on --bg. */
+:root {
+  --bg: #050a07;
+  --bg-raised: #0b1410;
+  --bg-sunken: #030604;
+  --ink: #e6efe9;
+  --ink-muted: #9db3a6;
+  --ink-faint: #7c9888;
+  --phosphor: #7cf29a;
+  --phosphor-dim: #3f9a5c;
+  --phosphor-deep: #12301d;
+  --line: rgb(124 242 154 / 0.13);
+  --line-strong: rgb(124 242 154 / 0.32);
+  --danger: #ff8a7a;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-raised: var(--bg-raised);
+  --color-sunken: var(--bg-sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-faint: var(--ink-faint);
+  --color-phosphor: var(--phosphor);
+  --color-phosphor-dim: var(--phosphor-dim);
+  --color-phosphor-deep: var(--phosphor-deep);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-sans-face);
+  --font-mono: var(--font-mono-face);
+}
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--phosphor);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--phosphor);
+  outline-offset: 3px;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Sections below the fold skip layout and paint until they near the viewport */
+main > section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1100px;
+}
+
+/* A faint field of static code characters behind the page, never animated behind text */
+.glyph-field {
+  background-image: url("/textures/glyphs.svg");
+  background-size: 520px 520px;
+}
+
+/* Corner brackets for HUD-style panels */
+.hud-corners {
+  position: relative;
+}
+.hud-corners::before,
+.hud-corners::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--line-strong);
+  pointer-events: none;
+}
+.hud-corners::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+.hud-corners::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+
+/* Circuit lines that draw themselves as they scroll into view */
+.circuit-draw {
+  stroke-dasharray: var(--len, 1200);
+  stroke-dashoffset: 0;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .circuit-draw {
+      animation: circuit-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 55%;
+    }
+  }
+}
+.trace-grow {
+  transform-origin: top;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .trace-grow {
+      animation: trace-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 40%;
+    }
+  }
+}
+@keyframes trace-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes circuit-draw {
+  from {
+    stroke-dashoffset: var(--len, 1200);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- Landing ---------- */
+
+/* Without the journey (no JS, reduced motion, Save-Data, skipped) the landing is just the hero. */
+.landing {
+  position: relative;
+  min-height: 100dvh;
+}
+.landing-stage {
+  position: relative;
+  min-height: 100dvh;
+}
+.landing-journey {
+  display: none;
+}
+
+html[data-intro="on"] .landing {
+  height: 520vh;
+}
+html[data-intro="on"] .landing-stage {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+html[data-intro="on"] .landing-journey {
+  display: block;
+}
+html[data-intro="on"] .landing-hero {
+  opacity: 0;
+  pointer-events: none;
+}
+html[data-intro="on"]:has(.landing) .site-nav {
+  /* the HUD stands in for the nav during the journey */
+  opacity: 0;
+  visibility: hidden;
+}
+
+.scan-pulse {
+  animation: scan-pulse 2.4s ease-in-out infinite;
+}
+@keyframes scan-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.boot-caret {
+  animation: boot-caret 1s steps(1) infinite;
+}
+@keyframes boot-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

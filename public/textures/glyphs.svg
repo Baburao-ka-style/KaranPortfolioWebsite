@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#7cf29a" fill-opacity="0.045">
+  <text x="12" y="28">0 { ; 7 = 1</text>
+  <text x="300" y="60">=&gt; 3 ( )</text>
+  <text x="70" y="120">( ) 1 # $</text>
+  <text x="380" y="150">9 } [ ]</text>
+  <text x="20" y="200">&lt;/&gt; 4 ;</text>
+  <text x="250" y="240">* 2 &amp; |</text>
+  <text x="110" y="300">8 ; = 0</text>
+  <text x="400" y="330">[ ] 5 :</text>
+  <text x="30" y="380">6 # { }</text>
+  <text x="270" y="420">+ 0 ! ?</text>
+  <text x="140" y="470">= 1 &gt;</text>
+  <text x="420" y="500">; / 7</text>
+</svg>
