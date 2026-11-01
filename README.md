@@ -10,7 +10,7 @@ npm run dev        # http://localhost:3000
 npm run build && npm start
 ```
 
-Copy `.env.example` to `.env.local` and fill in `RESEND_API_KEY` (and later `CONTACT_FROM`, `NEXT_PUBLIC_SITE_URL`). Without a key the contact form validates but shows the "email me directly" fallback.
+Copy `.env.example` to `.env.local` and fill in `RESEND_API_KEY` (and later `CONTACT_FROM`, `NEXT_PUBLIC_SITE_URL`). Without `RESEND_API_KEY` at build time the contact form is hidden and the section shows the email address instead. On Vercel, add the key and redeploy to bring the form back.
 
 In development, `/?p=0.6` pins the journey at a scroll position, for checking one beat without scrolling.
 
