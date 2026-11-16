@@ -4,6 +4,8 @@ export const journey = {
   progress: 0,
   // scene clock time once the first frame has compiled; -1 until then, and to replay the opening
   readyAt: -1,
+  // true while the scene fills the screen, so the code field behind the page can rest
+  covering: false,
 };
 
 // Seconds since the scene appeared, so a slow shader compile doesn't eat the opening animation

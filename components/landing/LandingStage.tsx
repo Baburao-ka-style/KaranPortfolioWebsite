@@ -61,6 +61,7 @@ export function LandingStage() {
     setReady(false);
     journey.progress = 0;
     journey.readyAt = -1;
+    journey.covering = false;
   }, []);
 
   // Decide once mounted. The boot script already made the same call before first paint.
@@ -103,6 +104,7 @@ export function LandingStage() {
   useEffect(() => {
     if (mode !== "on") return;
     const section = document.querySelector<HTMLElement>(".landing");
+    const stage = document.querySelector<HTMLElement>(".landing-stage");
     const hero = document.querySelector<HTMLElement>(".landing-hero");
     const nav = document.querySelector<HTMLElement>(".site-nav");
     if (!section || !hero) return;
@@ -116,14 +118,17 @@ export function LandingStage() {
     // measure the section only when its size changes, so frames never force a layout
     let top = 0;
     let span = 1;
+    // The pinned stage is taller than the screen when the hero is, so the journey ends exactly
+    // when the stage lets go, and the rest of the hero scrolls up into view
     const measure = () => {
       top = section.getBoundingClientRect().top + window.scrollY;
-      span = Math.max(1, section.offsetHeight - window.innerHeight);
+      span = Math.max(1, section.offsetHeight - (stage?.offsetHeight ?? window.innerHeight));
       lastP = -1;
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(section);
+    if (stage) ro.observe(stage);
 
     const frame = () => {
       raf = requestAnimationFrame(frame);
@@ -138,6 +143,7 @@ export function LandingStage() {
       if (p === lastP) return;
       lastP = p;
       journey.progress = p;
+      journey.covering = p < 0.97;
 
       // the scene dissolves to black while the screen fills the view, then the real hero fades in
       const heroIn = range(p, 0.976, 0.995);
@@ -170,6 +176,7 @@ export function LandingStage() {
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      journey.covering = false;
     };
   }, [mode]);
 
@@ -182,8 +189,9 @@ export function LandingStage() {
   if (mode === "off") return null;
 
   return (
-    <div className="landing-journey absolute inset-0 z-0 overflow-hidden bg-bg">
-      <div ref={sceneRef} className="absolute inset-0">
+    <div className="landing-journey absolute inset-x-0 top-0 z-0 h-dvh overflow-hidden">
+      {/* the scene's black backdrop dissolves with it, so the hero lands on the same code field as the rest of the site */}
+      <div ref={sceneRef} className="absolute inset-0 bg-bg">
         <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}>
           {mode === "on" && load && (
             <JourneyBoundary onError={stop}>
@@ -192,11 +200,11 @@ export function LandingStage() {
           )}
         </div>
         <BootPoster hidden={ready} />
-      </div>
 
-      {/* keeps the captions and corner labels readable over bright billboards */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[46dvh] bg-gradient-to-t from-black/70 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-[16dvh] bg-gradient-to-b from-black/55 to-transparent" />
+        {/* keeps the captions and corner labels readable over bright billboards */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[46dvh] bg-gradient-to-t from-black/70 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-[16dvh] bg-gradient-to-b from-black/55 to-transparent" />
+      </div>
 
       {/* one plain line per beat */}
       <div className="pointer-events-none absolute inset-x-0 bottom-[16dvh] z-10 mx-auto max-w-6xl px-4 md:bottom-[14dvh] md:px-8">

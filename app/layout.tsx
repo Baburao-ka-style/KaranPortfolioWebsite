@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
+import { MatrixTrail } from "@/components/site/MatrixTrail";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { profile } from "@/content/profile";
 import { introBootScript } from "@/lib/intro";
@@ -83,6 +84,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
         />
+        <MatrixTrail />
         <SmoothScroll />
         {children}
       </body>

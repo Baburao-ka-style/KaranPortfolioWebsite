@@ -39,8 +39,8 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* No background on body: the code field (MatrixTrail) sits behind it, on top of the html background */
 body {
-  background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 1rem;
@@ -75,10 +75,13 @@ main > section {
   contain-intrinsic-size: auto 1100px;
 }
 
-/* A faint field of static code characters behind the page, never animated behind text */
+/* A faint field of static code characters behind the page, for when the live field can't run */
 .glyph-field {
   background-image: url("/textures/glyphs.svg");
   background-size: 520px 520px;
+}
+html[data-trail] .glyph-field {
+  background-image: none;
 }
 
 /* Corner brackets for HUD-style panels */
@@ -169,12 +172,11 @@ main > section {
 html[data-intro="on"] .landing {
   height: 520vh;
 }
+/* At least a screen tall, and taller when the hero needs it (short laptops, phones): the scene stays
+   one screen tall at the top, and the rest of the hero scrolls into view once the journey ends. */
 html[data-intro="on"] .landing-stage {
   position: sticky;
   top: 0;
-  height: 100dvh;
-  min-height: 0;
-  overflow: hidden;
 }
 html[data-intro="on"] .landing-journey {
   display: block;

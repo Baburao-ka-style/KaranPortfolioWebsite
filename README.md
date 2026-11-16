@@ -24,6 +24,7 @@ In development, `/?p=0.6` pins the journey at a scroll position, for checking on
 | Landing journey (DOM, scroll, HUD) | `components/landing/LandingStage.tsx`, beats in `components/landing/timeline.ts` |
 | 3D scene | `components/landing/journey/` |
 | Contact form | `components/site/ContactForm.tsx`, `app/actions/contact.ts` |
+| Code-field background (mouse trail) | `components/site/MatrixTrail.tsx` (brightness, speed and density are the constants at the top) |
 
 ## How the landing stays fast
 
