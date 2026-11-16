@@ -9,7 +9,7 @@ import { detectTier, type Tier } from "@/lib/quality";
 import { clock } from "@/lib/time";
 import { BootPoster } from "./BootPoster";
 import { JourneyBoundary } from "./JourneyBoundary";
-import { beatAt, beats, clamp01, journey, lines, range, window01 } from "./timeline";
+import { beatAt, beats, clamp01, journey, lines, progressAt, range, window01 } from "./timeline";
 
 // The 3D code is only downloaded once the visitor interacts, so the first paint stays as light
 // as the rest of the site.
@@ -139,7 +139,7 @@ export function LandingStage() {
         setActive(onScreen);
       }
 
-      const p = Number.isFinite(pinned) ? pinned : clamp01((window.scrollY - top) / span);
+      const p = Number.isFinite(pinned) ? pinned : progressAt(clamp01((window.scrollY - top) / span));
       if (p === lastP) return;
       lastP = p;
       journey.progress = p;

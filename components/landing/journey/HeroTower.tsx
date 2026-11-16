@@ -3,7 +3,7 @@
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { journey, LAUNCH, range } from "../timeline";
+import { journey, LIVE, range } from "../timeline";
 import { BILLBOARD, TALL_SCREEN, pagePaths } from "./layout";
 import { buildScreenFragment, buildScreenVertex, ribbonFragment, ribbonVertex } from "./shaders";
 import { glowTexture, heroTexture, labelTexture, siteTexture, wireTexture } from "./textures";
@@ -27,7 +27,6 @@ function screenMaterial(atlas: THREE.Texture, site: THREE.Texture, wire: THREE.T
       uRain: { value: 0 },
       uReveal: { value: 0 },
       uHeroAmt: { value: 0 },
-      uFlash: { value: 0 },
       uColor: { value: PHOSPHOR_DIM },
       uBright: { value: PHOSPHOR },
     },
@@ -91,8 +90,8 @@ function Frame({ x, y, z, w, h, material }: { x: number; y: number; z: number; w
 }
 
 // The story of a client site, told on one dark billboard in the middle of all the lit ones:
-// routes across the city (discovery), a wireframe (design), code that turns into the site (build),
-// a flash across the city (launch). Then the camera flies into the screen.
+// routes across the city (discovery), a wireframe (design), code that turns into the site (build).
+// Then the camera flies straight into the screen.
 export function HeroTower({ atlas }: { atlas: THREE.Texture }) {
   const tex = useMemo(
     () => ({
@@ -169,10 +168,9 @@ export function HeroTower({ atlas }: { atlas: THREE.Texture }) {
       if (pad) pad.opacity = reached * (1 - range(p, 0.53, 0.58));
     });
 
-    // Launch: the screens flash, then stay lit
-    const flash = range(p, LAUNCH - 0.002, LAUNCH + 0.002) * (1 - range(p, LAUNCH + 0.004, LAUNCH + 0.03));
-    const lit = range(p, 0.66, LAUNCH + 0.01);
-    if (screenGlow.current) screenGlow.current.opacity = 0.05 + lit * 0.5 + flash * 0.4;
+    // the screens light up as the site resolves on them
+    const lit = range(p, 0.66, LIVE);
+    if (screenGlow.current) screenGlow.current.opacity = 0.05 + lit * 0.5;
 
     // The dark screen's frame pulses to draw the eye once the city is in view
     const frameMaterial = frame.current?.children[0]?.children[0] as THREE.Mesh | undefined;
@@ -191,7 +189,6 @@ export function HeroTower({ atlas }: { atlas: THREE.Texture }) {
       u.uWireAmt.value = range(p, 0.525, 0.61);
       u.uRain.value = range(p, 0.62, 0.655);
       u.uReveal.value = range(p, 0.66, 0.735);
-      u.uFlash.value = flash;
       u.uHeroAmt.value = isMain ? range(p, 0.9, 0.95) : 0;
     }
   });

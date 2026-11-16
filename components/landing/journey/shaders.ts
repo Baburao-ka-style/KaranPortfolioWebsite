@@ -176,7 +176,7 @@ export const buildingFragment = /* glsl */ `
 export const adVertex = /* glsl */ `
   attribute vec4 aAdA;   // atlas rect: u, v, width, height
   attribute vec4 aAdB;
-  attribute vec3 aInfo;  // shows code, seed, when the launch wave arrives
+  attribute vec3 aInfo;  // shows code, seed, distance from the crossing (not used here)
   attribute vec2 aSize;
   varying vec2 vUv;
   varying vec4 vAdA;
@@ -200,7 +200,6 @@ export const adFragment = /* glsl */ `
   ${common}
   uniform sampler2D uAds;
   uniform float uTime;
-  uniform float uWake;
   uniform vec3 uFogColor;
   uniform vec3 uCode;
   uniform vec3 uCodeBright;
@@ -234,8 +233,7 @@ export const adFragment = /* glsl */ `
       // a faint LED scan, so the screens read as lit rather than printed
       col *= 0.94 + 0.06 * sin(vUv.y * 90.0 + uTime * 2.0 + seed * 20.0);
     }
-    float wave = smoothstep(vInfo.z - 0.1, vInfo.z, uWake) * (1.0 - smoothstep(vInfo.z, vInfo.z + 0.14, uWake));
-    col *= 1.12 + wave * 1.2;
+    col *= 1.12;
     gl_FragColor = vec4(mix(col, uFogColor, vFog * 0.8), 1.0);
     #include <colorspace_fragment>
   }
@@ -366,7 +364,6 @@ export const buildScreenFragment = /* glsl */ `
   uniform float uRain;
   uniform float uReveal;
   uniform float uHeroAmt;
-  uniform float uFlash;
   uniform vec3 uColor;
   uniform vec3 uBright;
   varying vec2 vUv;
@@ -402,7 +399,7 @@ export const buildScreenFragment = /* glsl */ `
     col = mix(col, texture2D(uHero, vUv).rgb, heroOn);
     col += uBright * a * step(n2, uHeroAmt + 0.07) * (1.0 - heroOn) * step(0.001, uHeroAmt) * 0.7;
 
-    col = col * uOn + vec3(0.012, 0.018, 0.024) * (0.6 + 0.4 * vUv.y) * (1.0 - uOn) + uFlash * vec3(0.45, 1.0, 0.65) * 0.55;
+    col = col * uOn + vec3(0.012, 0.018, 0.024) * (0.6 + 0.4 * vUv.y) * (1.0 - uOn);
     gl_FragColor = vec4(col, 1.0);
     #include <colorspace_fragment>
   }

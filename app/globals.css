@@ -169,8 +169,9 @@ html[data-trail] .glyph-field {
   display: none;
 }
 
+/* The scroll length of the whole journey; its pace through each beat is set by progressAt() in timeline.ts */
 html[data-intro="on"] .landing {
-  height: 520vh;
+  height: 465vh;
 }
 /* At least a screen tall, and taller when the hero needs it (short laptops, phones): the scene stays
    one screen tall at the top, and the rest of the hero scrolls into view once the journey ends. */

@@ -27,13 +27,31 @@ export const lines = [
   { id: "discovery", start: 0.37, end: 0.49, text: "First, I learn your business." },
   { id: "design", start: 0.51, end: 0.61, text: "Then we design it together." },
   { id: "build", start: 0.63, end: 0.74, text: "Then I build it." },
-  { id: "launch", start: 0.77, end: 0.87, text: "Then it goes live." },
+  { id: "launch", start: 0.76, end: 0.92, text: "Then it goes live." },
 ] as const;
 
-// The moment the billboard goes live and the wave of light leaves it
-export const LAUNCH = 0.79;
+// The moment the finished site is up on the billboard and the camera starts flying into it
+export const LIVE = 0.75;
 
 export const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+
+// Story progress for a scroll position through the landing (both 0 to 1). The story moves at one
+// pace up to the finished build; the fly-in after it takes a third as much scrolling, so the camera
+// goes straight into the screen; the last stretch, where the screen fills the view and the page
+// fades in, is back at the normal pace.
+const PACE: [scroll: number, progress: number][] = [
+  [0, 0],
+  [0.863, LIVE],
+  [0.932, 0.94],
+  [1, 1],
+];
+export function progressAt(scroll: number) {
+  let i = 1;
+  while (i < PACE.length - 1 && scroll > PACE[i][0]) i++;
+  const [s0, p0] = PACE[i - 1];
+  const [s1, p1] = PACE[i];
+  return p0 + ((clamp01(scroll) - s0) / (s1 - s0)) * (p1 - p0);
+}
 
 // 0 before a, 1 after b, eased in between
 export function range(p: number, a: number, b: number) {

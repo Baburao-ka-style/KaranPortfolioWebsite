@@ -12,7 +12,7 @@ type Key = { p: number; pos: [number, number, number]; look: [number, number, nu
 const SCREEN_Y = BILLBOARD.y;
 
 // One continuous camera move, keyed to scroll position: down through the code, over the crossing,
-// up to the dark billboard, back out to see the city react, then straight into the screen.
+// up to the dark billboard, and once the site is built there, straight into the screen.
 const KEYS: Key[] = [
   { p: 0, pos: [0, BOOT_Y, BOOT_CAMERA_Z], look: [0, BOOT_Y, 0] },
   { p: 0.08, pos: [0, BOOT_Y - 0.6, BOOT_CAMERA_Z + 2], look: [0, BOOT_Y - 4, 0] },
@@ -22,8 +22,6 @@ const KEYS: Key[] = [
   { p: 0.45, pos: [8, 66, 52], look: [0, 0, 2] },
   { p: 0.56, pos: [6, 30, 20], look: [BILLBOARD.x + 2, SCREEN_Y, BILLBOARD.z] },
   { p: 0.69, pos: [0, 31, 6], look: [BILLBOARD.x + 1, SCREEN_Y, BILLBOARD.z] },
-  { p: 0.8, pos: [8, 28, 14], look: [2, SCREEN_Y - 2, BILLBOARD.z] },
-  { p: 0.885, pos: [30, 44, 52], look: [2, 22, -16] },
   { p: 0.94, pos: [BILLBOARD.x, SCREEN_Y, BILLBOARD.z + 18], look: [BILLBOARD.x, SCREEN_Y, BILLBOARD.z] },
   // the last two keys sit where the screen exactly covers the view, so it holds there while the page fades in
   { p: 0.968, pos: [BILLBOARD.x, SCREEN_Y, BILLBOARD.z + 15], look: [BILLBOARD.x, SCREEN_Y, BILLBOARD.z] },

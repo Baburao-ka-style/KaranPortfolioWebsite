@@ -3,7 +3,7 @@
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
-import { LAUNCH, journey, range, sinceReady } from "../timeline";
+import { LIVE, journey, range, sinceReady } from "../timeline";
 import { FOG, type Column } from "./layout";
 import { rainFragment, rainVertex } from "./shaders";
 
@@ -81,4 +81,4 @@ export function Rain({ columns, atlas, intensity }: Props) {
 
 // Dim at the very start so the eye goes to the code leaking from the name, full once the dive begins
 export const cloudIntensity = (p: number) => Math.min(0.4 + range(p, 0.02, 0.1) * 0.75, 1.15 - range(p, 0.3, 0.42) * 0.8);
-export const fallIntensity = (p: number) => 0.7 + range(p, LAUNCH, 0.86) * 0.6;
+export const fallIntensity = (p: number) => 0.7 + range(p, LIVE, 0.86) * 0.6;

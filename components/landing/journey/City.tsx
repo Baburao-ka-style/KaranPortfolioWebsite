@@ -3,7 +3,6 @@
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { journey, LAUNCH, range } from "../timeline";
 import { PLAZA, adAtlas, groundTexture, plazaTexture } from "./cityArt";
 import { FOG, FOG_COLOR, GROUND, buildRoads, type buildCity } from "./layout";
 import {
@@ -21,9 +20,6 @@ import {
 import { glowTexture } from "./textures";
 
 const FOG_COL = new THREE.Color(FOG_COLOR);
-
-// The launch sends a wave of light out across the city's screens
-const wakeProgress = (p: number) => range(p, LAUNCH, 0.885) * 1.25;
 
 type Props = { city: ReturnType<typeof buildCity>; atlas: THREE.Texture };
 
@@ -103,7 +99,6 @@ export function City({ city, atlas }: Props) {
           uAds: { value: adTexture },
           uAtlas: { value: atlas },
           uTime: { value: 0 },
-          uWake: { value: 0 },
           uFog: { value: FOG },
           uFogColor: { value: FOG_COL },
           uCode: { value: new THREE.Color("#2f9a58") },
@@ -255,10 +250,7 @@ export function City({ city, atlas }: Props) {
   useFrame(({ clock, size, viewport, camera }) => {
     const t = clock.elapsedTime;
     const ad = (adsRef.current?.material as THREE.ShaderMaterial | undefined)?.uniforms;
-    if (ad) {
-      ad.uTime.value = t;
-      ad.uWake.value = wakeProgress(journey.progress);
-    }
+    if (ad) ad.uTime.value = t;
     const car = (carsRef.current?.material as THREE.ShaderMaterial | undefined)?.uniforms;
     if (car) car.uTime.value = t;
     const walkers = (crowdRef.current?.material as THREE.ShaderMaterial | undefined)?.uniforms;

@@ -6,7 +6,7 @@ Only the landing area is a 3D journey. Everything after it is a normal scrolling
 
 ## The story
 
-The visitor falls through code into a neon city at night, seen from above: a scramble crossing like Shibuya's, with a Times-Square-style tower at its head, crowds, traffic and billboards everywhere. Every screen is fighting for attention, except one dark billboard on the tower. On that billboard a website gets built from nothing, and the camera flies into it. Its screen becomes the real site.
+The visitor falls through code into a neon city at night, seen from above: a scramble crossing like Shibuya's, with a Times-Square-style tower at its head, crowds, traffic and billboards everywhere. Every screen is fighting for attention, except one dark billboard on the tower. On that billboard a website gets built from nothing, and the moment it's done the camera flies into it. Its screen becomes the real site.
 
 The city is generated in code. The ads are invented brands, plus a few signs with Karan's own name and clients. No photos and no real company logos.
 
@@ -19,8 +19,7 @@ The city is generated in code. The ads are invented brands, plus a few signs wit
 | 35 to 50% | **Discovery.** A route lights up along the streets for each page of the site | "First, I learn your business." |
 | 50 to 62% | **Design.** The dark billboard and the tall screen beside it show the same wireframe, at desktop and phone width | "Then we design it together." |
 | 62 to 75% | **Build.** Code rains onto both screens and turns into a full-colour site | "Then I build it." |
-| 75 to 85% | **Launch.** The screens flash and a wave of light runs out across the city's billboards | "Then it goes live." |
-| 85 to 100% | **Handoff.** The camera pulls back to see the city, then flies into the billboard, and its screen becomes the hero | |
+| 75 to 100% | **Launch and handoff.** As soon as the site is built, the camera flies straight into the billboard and its screen becomes the hero. This stretch takes about a third of the scroll the other beats do, so it feels like one move | "Then it goes live." |
 
 ## Rules
 
