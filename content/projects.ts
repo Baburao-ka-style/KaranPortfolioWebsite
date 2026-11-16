@@ -1,28 +1,37 @@
-// Case studies from sections 4.1 and 4.2 of portfolio-karan-bhandari.md.
+// Case studies from sections 4.1 and 4.2 of portfolio-karan-bhandari.md, plus the Firmengines site
+// (section 2.5), which has a card but no case study yet.
 // No metrics or quotes are published until they come from real data and the client approves them.
 
-export type Project = {
+type Card = {
   slug: string;
   index: string;
   name: string;
   kind: string;
-  shipped: string;
+  shipped: string | null;
   card: string;
   tags: string[];
+  liveUrl: string | null;
+  // Screenshots go in /public/work/<slug>/ once the client has given written permission (section 5.4).
+  // The phone frame only appears once there is a real phone screenshot.
+  desktopShot: string | null;
+  mobileShot: string | null;
+  // illustration shown while there is no desktop screenshot
+  poster?: "tombay" | "bhanu";
+};
+
+type CaseStudy = {
+  caseStudy: true;
   client: string;
   role: string;
   timeline: string;
-  liveUrl: string | null;
   status: string;
   problem: string;
   solution: { title: string; body: string }[];
   stack: { layer: string; tools: string; why: string }[];
   delivered: string[];
-  // Screenshots go in /public/work/<slug>/ once the client has given written permission (section 5.4).
-  desktopShot: string | null;
-  mobileShot: string | null;
-  poster: "tombay" | "bhanu";
 };
+
+export type Project = Card & (CaseStudy | { caseStudy: false });
 
 export const projects: Project[] = [
   {
@@ -33,6 +42,7 @@ export const projects: Project[] = [
     shipped: "SHIPPED 06.2026",
     card: "A tiki-bar world where every object is a menu, and a 3D cat takes you to the contact page.",
     tags: ["React", "Three.js", "Node.js", "MySQL", "Docker"],
+    caseStudy: true,
     client: "Tombay, a media and advertising agency in Mumbai",
     role: "Full-stack design implementation, development, deployment and hosting setup",
     timeline: "First production release June 2026 · HTTPS and security hardening October 2026",
@@ -91,7 +101,7 @@ export const projects: Project[] = [
       "Live on a production server with HTTPS and HSTS",
       "Zero developer involvement needed to publish a blog post or read an enquiry",
     ],
-    desktopShot: null,
+    desktopShot: "/work/tombay/desktop.webp",
     mobileShot: null,
     poster: "tombay",
   },
@@ -103,6 +113,7 @@ export const projects: Project[] = [
     shipped: "BUILT SEP TO OCT 2026",
     card: "A quiet, monograph-style site for a luxury interior-architecture practice, with an admin that runs eight kinds of content.",
     tags: ["React", "Tailwind", "Express", "Prisma", "MySQL"],
+    caseStudy: true,
     client: "Bhanu Enterprise, a luxury interior-architecture practice [city]",
     role: "Design implementation, full-stack development, testing and deployment",
     timeline: "September to October 2026",
@@ -157,9 +168,23 @@ export const projects: Project[] = [
       "Every route server-rendered and checked automatically, plus 49 API checks and 30 end-to-end checks",
       "Reduced-motion support built in",
     ],
-    desktopShot: null,
+    desktopShot: "/work/bhanu-enterprise/desktop.webp",
     mobileShot: null,
     poster: "bhanu",
+  },
+  {
+    slug: "firmengines",
+    index: "03",
+    name: "Firmengines",
+    kind: "Brand site for the agency I co-founded",
+    // launch date not confirmed yet; firmengines.com still shows a "Coming Soon" page
+    shipped: null,
+    card: "The site for Firmengines, my agency for US tax and accounting firms. You pull a cord to start a small 3D engine, and scrolling swaps it for a jet, one part at a time.",
+    tags: ["Three.js", "anime.js", "JavaScript", "Netlify"],
+    liveUrl: "https://firmengines.netlify.app",
+    caseStudy: false,
+    desktopShot: "/work/firmengines/desktop.webp",
+    mobileShot: null,
   },
 ];
 

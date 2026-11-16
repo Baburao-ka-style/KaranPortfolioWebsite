@@ -33,8 +33,10 @@ export function Phone({ src, alt, fallback }: Omit<ScreenProps, "sizes">) {
   );
 }
 
-// A monitor with a phone overlapping its lower right corner, the way every project is shown.
-export function DevicePair({ desktop, mobile }: { desktop: ReactNode; mobile: ReactNode }) {
+// A monitor with a phone overlapping its lower right corner, or the monitor alone until a project
+// has a phone screenshot.
+export function DevicePair({ desktop, mobile }: { desktop: ReactNode; mobile?: ReactNode }) {
+  if (!mobile) return <div>{desktop}</div>;
   return (
     <div className="relative pr-[14%] pb-[6%]">
       {desktop}

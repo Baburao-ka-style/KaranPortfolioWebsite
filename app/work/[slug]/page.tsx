@@ -9,13 +9,13 @@ import { ProjectPoster } from "@/components/site/ProjectPoster";
 import { getProject, projects } from "@/content/projects";
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return projects.filter((p) => p.caseStudy).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
-  if (!project) return {};
+  if (!project?.caseStudy) return {};
   return {
     title: `${project.name}: ${project.kind} Case Study`,
     description: project.card,
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
   const p = getProject(slug);
-  if (!p) notFound();
+  if (!p?.caseStudy) notFound();
 
   return (
     <>
@@ -38,7 +38,8 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               <span aria-hidden="true">←</span> All work
             </Link>
             <p className="mt-8 font-mono text-xs tracking-[0.16em] text-faint uppercase">
-              <span className="text-phosphor">CLIENT_{p.index}</span> · {p.shipped}
+              <span className="text-phosphor">PROJECT_{p.index}</span>
+              {p.shipped && ` · ${p.shipped}`}
             </p>
             <h1 className="mt-3 text-4xl font-semibold tracking-tight md:text-6xl">{p.name}</h1>
             <p className="mt-4 max-w-3xl text-xl text-muted text-pretty">{p.card}</p>
@@ -46,8 +47,14 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
           <div className="mx-auto max-w-5xl px-4 md:px-8">
             <DevicePair
-              desktop={<Monitor src={p.desktopShot} alt={`${p.name} on a desktop screen`} fallback={<ProjectPoster poster={p.poster} device="desktop" />} />}
-              mobile={<Phone src={p.mobileShot} alt={`${p.name} on a phone`} fallback={<ProjectPoster poster={p.poster} device="mobile" />} />}
+              desktop={
+                <Monitor
+                  src={p.desktopShot}
+                  alt={`${p.name} on a desktop screen`}
+                  fallback={p.poster && <ProjectPoster poster={p.poster} device="desktop" />}
+                />
+              }
+              mobile={p.mobileShot && <Phone src={p.mobileShot} alt={`${p.name} on a phone`} fallback={null} />}
             />
           </div>
 
@@ -138,7 +145,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
                   Talk about a similar project
                 </BookingLink>
                 <Link href="/#work" className="inline-flex min-h-12 items-center rounded-full border border-line-strong px-7 font-medium hover:border-phosphor hover:text-phosphor">
-                  See the other project
+                  See all projects
                 </Link>
               </div>
             </div>
